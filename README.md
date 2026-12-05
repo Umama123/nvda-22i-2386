@@ -1,4 +1,4 @@
-# NVDA Market Intelligence Service (`22i-2386`)
+# NVDA Market Intelligence Service
 
 An autonomous, leakage-safe MLOps service that estimates whether **NVIDIA (NVDA)** shares will close higher on the next US stock-exchange trading session (`P(close_{t+1} > close_t | \mathcal{F}_t)`), continuously monitors input data integrity and distribution/concept drift, and automatically executes retraining with calibrated quality gates and fallback rollback.
 
