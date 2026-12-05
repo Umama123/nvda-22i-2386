@@ -123,9 +123,10 @@ def train_and_evaluate(
     # 2. Primary Candidate Run
     with mlflow.start_run(run_name=f"candidate-hgb-cal-{trigger_reason}") as cand_run:
         if force_bad_candidate:
-            # Deliberately inverted/corrupted probabilities for promotion-gate rejection testing
-            cand_model = _build_baseline_pipeline()
-            cand_model.fit(X_train, 1 - y_train)
+            # Deliberately degraded constant-extreme predictor for promotion-gate rejection testing
+            from sklearn.dummy import DummyClassifier
+            cand_model = DummyClassifier(strategy="constant", constant=int(1 - round(y_val.mean())))
+            cand_model.fit(X_train, y_train)
         else:
             cand_model = _build_primary_pipeline(len(X_train))
             cand_model.fit(X_train, y_train)

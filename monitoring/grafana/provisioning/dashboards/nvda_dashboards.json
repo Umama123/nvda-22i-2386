@@ -1,0 +1,58 @@
+{
+  "title": "NVDA Market Intelligence — MLOps Operations (22i-2386)",
+  "uid": "nvda-mlops-22i2386",
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Predictions & Abstentions Total",
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 0 },
+      "targets": [{ "expr": "nvda_predictions_total", "legendFormat": "{{status}}" }]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Drift Detected Status (0=Normal, 1=Drift)",
+      "gridPos": { "h": 6, "w": 8, "x": 8, "y": 0 },
+      "targets": [{ "expr": "nvda_drift_detected", "legendFormat": "Drift Flag" }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Data Validation Failures",
+      "gridPos": { "h": 6, "w": 8, "x": 16, "y": 0 },
+      "targets": [{ "expr": "nvda_data_validation_failures_total", "legendFormat": "Invalid Batches" }]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Event Processing Latency (p95 & p50 seconds)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
+      "targets": [
+        { "expr": "histogram_quantile(0.95, rate(nvda_prediction_latency_seconds_bucket[5m]))", "legendFormat": "p95" },
+        { "expr": "histogram_quantile(0.50, rate(nvda_prediction_latency_seconds_bucket[5m]))", "legendFormat": "p50" }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Model Lifecycle: Retrains (Promoted / Rejected / Failed)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 6 },
+      "targets": [{ "expr": "nvda_model_retrains_total", "legendFormat": "{{outcome}}" }]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Submission Failures & Rolling Brier Score",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 14 },
+      "targets": [
+        { "expr": "nvda_submission_failures_total", "legendFormat": "Submission Failures" },
+        { "expr": "nvda_rolling_brier_score", "legendFormat": "Rolling Brier Score" }
+      ]
+    }
+  ]
+}

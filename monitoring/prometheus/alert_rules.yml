@@ -1,0 +1,22 @@
+groups:
+  - name: nvda_mlops_alerts
+    rules:
+      - alert: NVDA_DriftDetected
+        expr: nvda_drift_detected == 1
+        for: 5s
+        labels:
+          severity: warning
+          service: nvda-api
+        annotations:
+          summary: "NVDA Market Drift Detected (Roll 22i-2386)"
+          description: "Actionable covariate or concept drift detected on NVDA stream; automated retraining triggered."
+
+      - alert: NVDA_DataValidationFailed
+        expr: increase(nvda_data_validation_failures_total[5m]) > 0
+        for: 0s
+        labels:
+          severity: critical
+          service: nvda-api
+        annotations:
+          summary: "NVDA OHLCV Data Validation Failure (Roll 22i-2386)"
+          description: "Malformed OHLCV bar payload rejected; agent abstained with INVALID_DATA."
