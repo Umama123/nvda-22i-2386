@@ -10,3 +10,6 @@ raw_data/
 *.pkl
 *.joblib
 .DS_Storemlflow.db
+.venv/
+mlflow.db
+__pycache__/

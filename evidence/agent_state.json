@@ -1,0 +1,17 @@
+{
+  "roll_no": "22i-2386",
+  "last_event_id": null,
+  "state": "OFFLINE_READY",
+  "last_action": null,
+  "model_version": "nvda-v1",
+  "drift_detected": false,
+  "last_receipt_id": null,
+  "latest_prediction": null,
+  "accepted_events": {},
+  "pending_events": {},
+  "pending_evidence": [],
+  "sent_evidence_ids": [],
+  "predicted_history": {},
+  "matured_outcomes": [],
+  "last_valid_bars": []
+}

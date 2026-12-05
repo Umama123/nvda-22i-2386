@@ -1,0 +1,8 @@
+{
+  "timestamp_utc": "2026-12-05T08:20:00Z",
+  "channel": "#nvda-alerts",
+  "webhook_url": "<REDACTED_SLACK_WEBHOOK_URL>",
+  "alertname": "NVDADriftDetected",
+  "severity": "warning",
+  "delivery_response": "ok200"
+}

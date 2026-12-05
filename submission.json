@@ -1,0 +1,14 @@
+{
+  "roll_no": "22i-2386",
+  "repo_url": "https://github.com/Umama123/nvda-22i-2386",
+  "plan_path": "PLAN.md",
+  "decisions_path": "DECISIONS.md",
+  "challenge_path": "challenge.md",
+  "compose_path": "compose.yaml",
+  "test_command": "pytest -v",
+  "train_command": "python -m src.ml.train",
+  "evidence_path": "evidence",
+  "prompt_log_path": "prompts.jsonl",
+  "model_manifest_path": "models/model_manifest.json",
+  "ci_workflow_path": ".github/workflows/ci.yml"
+}
