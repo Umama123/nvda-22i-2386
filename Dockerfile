@@ -1,21 +1,18 @@
-FROM python:3.11-slim
-
-WORKDIR /app
+FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app
 
-RUN apt-get update && apt-get install -y --no-install-recommends curl git && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --default-timeout=100 -r requirements.txt
 
-COPY src/ ./src/
-COPY tests/ ./tests/
-COPY Makefile ./
-
-RUN mkdir -p /data /models /evidence
+COPY src ./src
+COPY data ./data
+COPY models ./models
+COPY evidence ./evidence
 
 EXPOSE 8000
 
