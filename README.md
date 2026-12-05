@@ -166,3 +166,30 @@ nvda-22i-2386/
 1. **Simulated Research Signal Only (No Investment Advice or Execution):** The API outputs calibrated next-session directional probabilities (`UP` / `DOWN`) for equity research workflows. Equity returns are noisy and non-stationary; historical out-of-sample calibration does not guarantee future profitability.
 2. **Daily OHLCV Information Boundary:** All features are derived strictly from daily adjusted OHLCV bars (`BARS_LIMIT <= 1500`). Intraday order-book dynamics, earnings announcements, options flow, and macroeconomic news shocks are outside the model's input horizon.
 3. **Abstention Under Data Corruption & Cold-Start Regime Shifts:** When incoming replay snapshots violate OHLCV integrity (`INVALID_DATA`) or lack sufficient history (`INSUFFICIENT_DATA`), the service prioritizes safety and emits an explicit `ABSTAINED` envelope rather than fabricating observations. Following abrupt structural market shifts (`PSI > 0.25`), candidate retraining requires enough clean matured transitions to satisfy calibration quality gates before replacing the serving model.
+## Quick Links & Deployment Inspection
+
+- **GitHub Repository:** https://github.com/Umama123/nvda-22i-2386
+- **Published Container Image (GHCR):** https://github.com/Umama123/nvda-22i-2386/pkgs/container/nvda-22i-2386
+- **GitHub Actions CI/CD Runs:** https://github.com/Umama123/nvda-22i-2386/actions
+
+### Local Service Endpoints (after `docker compose up --build -d`)
+- **Live Replay Console & Status Dashboard:** http://localhost:8000/
+- **Interactive API Docs (Swagger UI):** http://localhost:8000/docs
+- **Health Check:** http://localhost:8000/health
+- **Readiness Check:** http://localhost:8000/ready
+- **Agent Status:** http://localhost:8000/agent/status
+- **Prometheus Metrics:** http://localhost:8000/metrics
+- **Prometheus UI:** http://localhost:9090
+- **Grafana Dashboard:** http://localhost:3000
+## Live Links & Deployment Inspection
+
+- **Live Public Preview (Dashboard & Replay Console):** `https://<your-devtunnel-id>-8000.inc1.devtunnels.ms/`
+- **Interactive API Docs (Swagger UI):** `https://<your-devtunnel-id>-8000.inc1.devtunnels.ms/docs`
+- **Published Container Image (GHCR):** https://github.com/Umama123/nvda-22i-2386/pkgs/container/nvda-22i-2386
+
+
+### Local Docker Compose Inspection (Official Grading Setup)
+```bash
+cp .env.example .env
+docker compose up --build -d
+# Dashboard: http://localhost:8000/ | Swagger: http://localhost:8000/docs
