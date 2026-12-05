@@ -1,0 +1,26 @@
+{
+  "model_version": "nvda-v1",
+  "model_path": "models/nvda-v1.pkl",
+  "active_model_path": "models/active_model.pkl",
+  "model_sha256": "1d8cfc89f9b2cee3f9f94d3d0969827913224bcc3e921e33cc4b49965429322f",
+  "trained_through": "2018-02-06",
+  "dataset_sha256": "7d6111d0d9ec78b6b310038e1a65dd78ac76769dde5d3c96e46cdef531e17d48",
+  "dvc_revision": "data/nvda.csv.dvc",
+  "mlflow_run_id": "ff4b3f0d9f68408abeb36a218b01bc89",
+  "baseline_run_id": "878678f7ce3f4effbc25d4b43877f4d6",
+  "trigger_reason": "initial_training",
+  "promoted_at_utc": "2026-12-05T06:50:57Z",
+  "validation_metrics": {
+    "brier_score": 0.2461466451176127,
+    "accuracy": 0.5806451612903226,
+    "balanced_accuracy": 0.5131472749670787,
+    "roc_auc": 0.5113631536468289
+  },
+  "baseline_metrics": {
+    "brier_score": 0.24568950960984995,
+    "accuracy": 0.5870967741935483,
+    "balanced_accuracy": 0.5365532475255936,
+    "roc_auc": 0.5470880591308781
+  },
+  "previous_model_version": null
+}

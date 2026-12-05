@@ -9,4 +9,4 @@ raw_data/
 .dvc/cache/
 *.pkl
 *.joblib
-.DS_Store
+.DS_Storemlflow.db

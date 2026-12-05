@@ -106,7 +106,7 @@ def train_and_evaluate(
             import urllib.request
             urllib.request.urlopen(effective_uri, timeout=1.5)
         except Exception:
-            effective_uri = f"file://{(Path.cwd() / 'mlruns').resolve()}"
+            effective_uri = f"sqlite:///{(Path.cwd() / 'mlflow.db').resolve()}"
     mlflow.set_tracking_uri(effective_uri)
     mlflow.set_experiment("nvda-market-intelligence")
 
